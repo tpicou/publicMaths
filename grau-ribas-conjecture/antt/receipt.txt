@@ -1,0 +1,8 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'GrauRibas.cubes_are_powers_of_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+52b58c68582dcbda7796c95f45de0d25c36f521cc082e5db8a8ab6736e6bd501  GrauRibas/CubeRoot.lean
+0899db219b08eaf68ad07bb085f38e374fad1a5f76fb093a47c55d0dbc6b6cbc  tree/src/GrauRibas/CubeRoot.antt
+"ml.GrauRibas.CubeRoot.cubes_are_powers_of_eight" : (m : "Prim.Native.Nat.ℕ") → "std.Logic.◌↔◌" {0, 0} ("Prim.∥◌∥₁" {0} ((x : "Prim.Native.Nat.ℕ") × ("ml.Base.Notation.◌<◌" {0} "Prim.Native.Nat.ℕ" "ml.Init.Prelude.inst_lt_nat" (\nat 0) x × "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" ("ml.GrauRibas.CubeRoot.GrauRibas-a" x) m)) × "Prim.∥◌∥₁" {0} ((x : "Prim.Native.Nat.ℕ") × "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" m ("ml.Base.Nat.Nat-pow" x (\nat 3)))) ("Prim.∥◌∥₁" {0} ((x : "Prim.Native.Nat.ℕ") × "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" m ("ml.Base.Nat.Nat-pow" (\nat 8) x)))
+-- it rests on 5954 other items; items that took an answer from native code: 2668; axioms: "Prim.Axiom.lem", "ml.Base.Choice.eps"
+PASSED: 3527 of 3527 declarations; each kernel checked 8820 items.
+GrauRibas.cubes_are_powers_of_eight	cubes_are_powers_of_eight	rejected TypeMismatch: computed as far as they go, the two types are `∥ ((x : ℕ) × Path ℕ m (Nat-pow 7 x)) ∥₁` (expected) and `∥ ((x : ℕ) × Path ℕ m (Nat-pow 8 x)) ∥₁` (found): expected type `∥ ((x : ℕ) × m ≡ Nat-pow 7 x) ∥₁`, but this has type `∥ ((x : ℕ) × m ≡ Nat-pow 8 x) ∥₁`
