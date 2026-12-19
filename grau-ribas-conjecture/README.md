@@ -23,6 +23,7 @@ Everything for this result is here; the folder is a self-contained Lean project.
 | [GrauRibas/Spec.lean](GrauRibas/Spec.lean) | **The Lean statements to read.** The headline theorems for any sequence satisfying the OEIS recurrence. |
 | [GrauRibas/CubeRoot.lean](GrauRibas/CubeRoot.lean) | The Lean proofs. |
 | [GrauRibas.lean](GrauRibas.lean) | Build entry point and axiom audit. |
+| [AnTT replay](antt/) | Translation and separate kernel checks for the perfect-cube theorem (Result 3). |
 | [lakefile.lean](lakefile.lean), [lake-manifest.json](lake-manifest.json), [lean-toolchain](lean-toolchain) | Lean project settings, with Lean and mathlib pinned. |
 
 ## Results
