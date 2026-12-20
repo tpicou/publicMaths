@@ -10,7 +10,7 @@ $$
 
 The positive-index condition excludes the auxiliary value $a_0=0$. The exponent $j=0$ includes the first term, $1$.
 
-[check.sh](check.sh) translates the compiled proof of `GrauRibas.cubes_are_powers_of_eight` and its dependencies. This experiment covers Result 3 for the concrete sequence `GrauRibas.a`. The asymptotic results and the restatement for arbitrary sequences in `Spec.lean` remain separate Lean results.
+[check.sh](check.sh) translates the compiled proof of `GrauRibas.cubes_are_powers_of_eight` and its dependencies. This experiment covers Theorem 2 of the [paper](../proof.pdf) for the concrete sequence `GrauRibas.a`. The asymptotic results and the restatement for arbitrary sequences in `Spec.lean` remain separate Lean results.
 
 ## Result
 
