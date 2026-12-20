@@ -6,7 +6,7 @@ A collection of mathematical results, each with a complete written proof and, wh
 
 | Project | Summary |
 | --- | --- |
-| [Grau Ribas's conjecture](grau-ribas-conjecture) · [Paper](grau-ribas-conjecture/proof.pdf) | Theodore J Picou proves $a_n\sim(2n/3)^{3/2}$ for [OEIS A113768](https://oeis.org/A113768), gives an explicit rate and a second-order expansion, and shows that the perfect cubes are exactly the powers of eight. [Lean](grau-ribas-conjecture/GrauRibas/Spec.lean) verifies all three theorems. [AnTT](grau-ribas-conjecture/antt/) also checks the cube theorem. |
+| [Grau Ribas's conjecture](grau-ribas-conjecture) · [Paper](grau-ribas-conjecture/proof.pdf) | Theodore J Picou proves $a_n\sim(2n/3)^{3/2}$ for [OEIS A113768](https://oeis.org/A113768) with an explicit rate, classifies the perfect cubes as powers of eight and gives a second-order expansion. Two distinct subsequential limits show that the $O(\sqrt n)$ remainder has sharp order. [Lean](grau-ribas-conjecture/GrauRibas/Spec.lean) verifies all four theorems. [AnTT](grau-ribas-conjecture/antt/) also checks the cube theorem. |
 
 ## Layout
 

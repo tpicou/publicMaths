@@ -10,7 +10,7 @@ $$
 a_1=1,\qquad a_{n+1}=a_n+\left\lfloor\sqrt[3]{a_n}\right\rfloor \quad (n\ge1).
 $$
 
-The paper proves the conjecture, gives a second-order expansion and identifies every perfect cube in the sequence. Lean 4 verifies all three theorems and the exact block formulas. Both kernels of AnTT also checked a translation of the perfect-cube theorem.
+The paper proves the conjecture, identifies every perfect cube in the sequence and gives a second-order expansion. Two explicit subsequences show that its error bound has the right order. Lean 4 verifies all four theorems and the exact block formulas. Both kernels of AnTT also checked a translation of the perfect-cube theorem.
 
 ## In this folder
 
@@ -19,7 +19,8 @@ The paper proves the conjecture, gives a second-order expansion and identifies e
 | [proof.pdf](proof.pdf) | The statements, complete proofs and corresponding Lean declarations. |
 | [proof.tex](proof.tex) | LaTeX source of the PDF. |
 | [GrauRibas/Spec.lean](GrauRibas/Spec.lean) | **The Lean statements to read.** The headline theorems for any sequence satisfying the OEIS recurrence. |
-| [GrauRibas/CubeRoot.lean](GrauRibas/CubeRoot.lean) | The Lean proofs. |
+| [GrauRibas/CubeRoot.lean](GrauRibas/CubeRoot.lean) | The recurrence, block formulas and proofs of Theorems 1–3. |
+| [GrauRibas/Oscillation.lean](GrauRibas/Oscillation.lean) | The two subsequences, their limits and the exact gap in Theorem 9. |
 | [GrauRibas.lean](GrauRibas.lean) | Build entry point and axiom audit. |
 | [AnTT replay](antt/) | Translation and separate kernel checks for the perfect-cube theorem (Theorem 2). |
 | [lakefile.lean](lakefile.lean), [lake-manifest.json](lake-manifest.json), [lean-toolchain](lean-toolchain) | Lean project settings, with Lean and mathlib pinned. |
@@ -42,13 +43,28 @@ $$
 \left|\,a_n-\left(\left(\frac{2n}{3}\right)^{3/2}-n-\frac12\sqrt{\frac{2n}{3}}\,\log_2 n\right)\right|\le 320\sqrt n .
 $$
 
-Both constants come from the Lean proofs. Remark 9 in the paper shows that the remainder divided by $\sqrt n$ has two distinct subsequential limits, so the error cannot be reduced to $o(\sqrt n)$. This last argument is on paper only.
+Both constants come from the Lean proofs.
 
 **Exact structure.** For each $k\ge1$ the terms in $[k^3,(k+1)^3)$ form an arithmetic progression with step $k$. Its first term is $k^3+2^{\lceil\log_2 k\rceil}-k$, at index
 
 $$
 N_k=1+\frac{3(k-1)(k+2)}{2}+\lceil\log_2 k\rceil .
 $$
+
+**Theorem 9. Oscillation.** Let $E_n$ be the signed expression inside the absolute value in Theorem 3. In blocks with $k=2^{q+1}$, compare the first term with the term $3k/2$ steps later. As $q\to\infty$,
+
+$$
+\frac{E_{N_k}}{\sqrt{N_k}}\to F(1),\qquad
+\frac{E_{N_k+3k/2}}{\sqrt{N_k+3k/2}}\to F(2),
+$$
+
+where
+
+$$
+F(u)=\frac{2+3u/2-3u^2/8+\tfrac12\log_2(3/2)}{\sqrt{3/2}}.
+$$
+
+The limits are about $2.79036$ and $3.09655$. Their difference is exactly $3/(8\sqrt{3/2})$. Thus $E_n/\sqrt n$ has no limit and the remainder cannot be reduced to $o(\sqrt n)$.
 
 ## The idea in brief
 
@@ -68,6 +84,8 @@ The value at index zero is unrestricted. The statements use the real cube root a
 | `grau_ribas_conjecture` | $f(n)/\bigl((2n/3)\sqrt{2n/3}\bigr)\to1$ |
 | `rate` | $\lvert f(n)/((2n/3)\sqrt{2n/3})-1\rvert\le1800/\sqrt n$ for $n\ge1$ |
 | `second_order` | $\lvert f(n)-((2n/3)\sqrt{2n/3}-n-\tfrac12\sqrt{2n/3}\log_2 n)\rvert\le320\sqrt n$ for $n\ge1$ |
+| `oscillation` | Both index sequences in Theorem 9 are strictly increasing. The normalised errors tend to $F(1)$ and $F(2)$ with the stated gap. |
+| `sharpness` | $E_n/\sqrt n$ has no real limit and $E_n$ is not $o(\sqrt n)$. |
 | `cubes` | $m$ is a cube and some $f(n)$ with $n\ge1$ $\iff$ $m=8^j$ |
 | `exists_solution` | Such an $f$ exists, so the statements are not vacuous |
 
@@ -82,6 +100,8 @@ The value at index zero is unrestricted. The statements use the real cube root a
 | `entry_formula` | The closed form of $N_k$. |
 | `cubes_are_powers_of_eight` | Theorem 2. |
 | `grauRibas_asymptotic`, `ratio_bound`, `second_order_bound` | Theorems 1 and 3. |
+| `sampleIndex_eq`, `sampleIndex_strictMono` | Closed formulas and strict monotonicity for the two index sequences. |
+| `sample_limit`, `oscillation_gap` | The limit formula and its difference between the two positions in Theorem 9. |
 
 A kernel-checked `decide` also confirms the first 29 terms against the OEIS data.
 </details>
