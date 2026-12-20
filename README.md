@@ -6,17 +6,17 @@ A collection of mathematical results, each with a complete written proof and, wh
 
 | Project | Summary |
 | --- | --- |
-| [grau-ribas-conjecture](grau-ribas-conjecture) | Proof of Grau Ribas's conjecture $a_n\sim(2n/3)^{3/2}$ for the cube-root recurrence [OEIS A113768](https://oeis.org/A113768), with an explicit rate, a second-order expansion and the cubes in the sequence. Verified in Lean. |
+| [Grau Ribas's conjecture](grau-ribas-conjecture) · [Paper](grau-ribas-conjecture/proof.pdf) | Theodore J Picou proves $a_n\sim(2n/3)^{3/2}$ for [OEIS A113768](https://oeis.org/A113768), gives an explicit rate and a second-order expansion, and shows that the perfect cubes are exactly the powers of eight. [Lean](grau-ribas-conjecture/GrauRibas/Spec.lean) verifies all three theorems. [AnTT](grau-ribas-conjecture/antt/) also checks the cube theorem. |
 
 ## Layout
 
-Each project lives in its own folder. A folder holds:
+Each project has its own folder with the following files.
 
-- a `README.md` with the results and how to check them;
-- the write-up, as `proof.pdf` with its LaTeX source;
-- if the project is formalised, its own Lean project, with Lean and mathlib pinned for that project. Older projects keep building even as newer ones move to newer versions of mathlib.
+- A `README.md` with the results and instructions for checking them.
+- The paper as `proof.pdf` alongside its LaTeX source.
+- For formalised results, a Lean project with pinned versions of Lean and mathlib.
 
-To check a formalised project, go into its folder and follow its README, typically:
+To check a formalised project, follow the instructions in its README. A typical build uses
 
 ```sh
 cd <project-folder>
