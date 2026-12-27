@@ -1,6 +1,6 @@
 #let title = "Permanence of mass-action systems with intermittent reaction rates"
 #let short = [Permanence with intermittent reaction rates]
-#set document(title: title, author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 26))
+#set document(title: title, author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 27))
 #set page(paper: "us-letter", margin: (x: 1.02in, top: 0.88in, bottom: 0.88in),
   header: context if counter(page).get().first() > 1 [
     #set text(size: 9pt, fill: rgb("#425966"))
@@ -26,10 +26,10 @@
 #align(center)[#text(size: 21pt, weight: "semibold")[Permanence of mass-action systems\ with intermittent reaction rates]\
 #v(3pt)
 Theodore J Picou\
-#text(size: 10.5pt)[26 December 2026]]
+#text(size: 10.5pt)[26 December 2026 · Revised 27 December 2026]]
 #v(6pt)
 
-*Abstract.* We prove permanence for finite conservative weakly reversible mass-action systems under sliding-window bounds. The integral of each rate coefficient over every interval of a fixed length must lie between two positive constants. Reactions may switch off independently and instantaneous rates may be unbounded. For each positive stoichiometric class, one eventual lower bound works for every schedule and start. Entry times are uniform over schedules and over compact sets of initial conditions. For bounded rates we compare each concentration across a whole window after a finite delay. The moving average of the state then solves the same network with uniformly positive rates. A change of time removes the rate caps. Lean checks the theorem, including global existence and uniqueness.
+*Abstract.* We prove permanence for finite conservative weakly reversible mass-action systems. The integral of each rate coefficient over any window of a fixed length lies between two positive constants. Reactions may switch off independently and instantaneous rates may be unbounded. One eventual lower bound works throughout each positive stoichiometric class, with entry times uniform over schedules and compact sets of starts. For bounded rates, averaging the fluxes after a finite delay gives an exact equation with continuous rates in a fixed positive box. A change of time removes the rate caps. Periodic forcing with positive activity on every edge gives a positive periodic solution. Both results extend to conservative endotactic networks. Lean verifies these conclusions, including global existence and uniqueness for each initial value.
 
 = Introduction
 
@@ -77,7 +77,7 @@ For arbitrary weakly reversible networks, OpenAI [#cite(4), Theorem 1.1] obtaine
 
 #result("Proposition 2 (positive rate box).", [Fix a weakly reversible network, a positive class $P$ and a box $product_e [ell_e,b_e]$ with $0<ell_e <= b_e<infinity$. There is a compact convex nonempty $K subset.eq P$, invariant under all measurable schedules in this box. Every compact $Q subset.eq P$ has a common finite entry time into $K$ for all these schedules.])
 
-To see the inclusion in [#cite(5)], recall the definition of endotacticity used there. In every direction $r$, each edge $e$ with $r dot v_e<0$ must have a witness $f$ with $r dot v_f>0$ and $r dot y_f<r dot y_e$. Along a return path from $y'_e$ to $y_e$, the first strictly ascending edge is such a witness. Section 4 gives the direct weakly reversible argument used for formal verification.
+To see the inclusion in [#cite(5)], recall the definition of endotacticity used there. In every direction $r$, each edge $e$ with $r dot v_e<0$ must have a witness $f$ with $r dot v_f>0$ and $r dot y_f<r dot y_e$. Along a return path from $y'_e$ to $y_e$, the first strictly ascending edge is such a witness. Section 4 proves Proposition 2 directly under this more general condition.
 
 *Intermittent activity.* Chaves [#cite(6), §3.2] allows reactions to disappear in a stability problem for a class of deficiency-zero systems while retaining irreducibility at each instant. In linear consensus theory, Moreau [#cite(7), Theorem 1] uses reachability in a graph built from a time integral of the coupling matrix. Our equation has a different obstacle. An edge can have a large integrated coefficient and carry little mass because one of its inputs is scarce.
 
@@ -88,16 +88,18 @@ The contribution here is the passage from a positive box to separate window boun
 #pagebreak(weak: true)
 = Uniformity in the positive box
 
-We give the argument for Proposition 2 to identify the uniformity required in the transfer. Global existence for the conservative case follows in §5. In general the same compact trapping argument below supplies continuation. The empty network is immediate.
+We prove Proposition 2 for ordinary endotactic networks as defined in §3. The compact sets below also give continuation in unbounded classes. An empty network has constant solutions.
 
-*Affine geometry.* For $0<h<1$ set $B_h=[h,h^(-1)]^d$ and write $x=h^p$ coordinatewise on $B_h$, so $norm(p)_infinity <= 1$. The affine construction of [#cite(4), Corollary 2.2] gives, for any positive tolerance $rho(r)$, finitely many fixed slopes $r_j$ with offsets $a_j (h)$ such that, for all sufficiently small $h$, any branch attaining
+*Affine geometry.* For $0<h<1$ write $x=h^p$ on $B_h=[h,h^(-1)]^d$, so $norm(p)_infinity <= 1$. Given a positive tolerance $rho(r)$, [#cite(4), Corollary 2.2] supplies finitely many fixed slopes $r_j$ and offsets $a_j (h)$ such that for small $h$ any branch attaining
 $ F_h (x)=min_j (r_j dot x + a_j (h)) quad "at" x=h^p $
-has $norm(p-r_j)_infinity < rho(r_j)$. Choose $rho <= 1/2$ so that for every coordinate direction and every source difference $v$, a nonzero $r dot v$ retains its sign and at least half its magnitude at $p$. This is possible by finiteness. After the slopes are chosen, let $H_0$ be the minimum of $1/2$ and all nonzero values $abs(r_j dot v)/2$. Then $abs(p dot v)>=H_0$ whenever $r_j dot v!=0$ on an active branch. Thus for every active slope $r$,
+has $norm(p-r_j)_infinity < rho(r_j)$. Choose $rho <= 1/2$ so that for every coordinate direction and every source difference $v$, a nonzero $r dot v$ retains its sign and at least half its magnitude at $p$. After choosing the slopes, let $H_0$ be the minimum of $1/2$ and all nonzero values $abs(r_j dot v)/2$. Then $abs(p dot v)>=H_0$ whenever $r_j dot v!=0$ on an active branch. Thus for every active slope $r$,
 $ r dot y_e < r dot y_f quad ==> quad x^(y_f) <= h^(H_0) x^(y_e). $
 
-For small $h$, $c$ has $norm(p)_infinity < H_0$, so every active slope there is zero. The constant branch gives the global maximum $m_h=F_h (c)$. Its plateau $K_h$ is closed and convex. Within $B_h$, each plateau point activates that constant branch and hence lies in $(sqrt(h),1/sqrt(h))^d$. Convexity and $c in K_h$ then exclude points outside $B_h$, since a segment would meet its boundary. Every compact subset of the positive orthant lies in $K_h$ for all sufficiently small $h$, by the same small-logarithm argument used for $c$.
+At $c$ we have $norm(p)_infinity < H_0$ for small $h$, so every active slope is zero. The constant branch gives the global maximum $m_h=F_h (c)$. Its plateau $K_h$ is closed and convex. Within $B_h$, each plateau point activates that constant branch and hence lies in $(sqrt(h),1/sqrt(h))^d$. Convexity and $c in K_h$ then exclude points outside $B_h$, since a segment would meet its boundary. The argument at $c$ is uniform on compact positive sets, so each lies in $K_h$ for all sufficiently small $h$.
 
-*Strict drift.* Fix $0<h_0<1$ using only the network, class and rate box, so that all these facts hold and $h^(H_0) sum_e b_e < min_e ell_e$ for $h<=h_0$. At $x in B_h$, for an active slope $r$, order complexes by $r dot y$. Across a cut between consecutive levels, a downward edge forces an upward edge $f$ by weak reversibility. Total downward flux is at most $x^(y_f) h^(H_0) sum_e b_e$, strictly below the flux of $f$. Summing net upward flux times level gaps gives $(r dot x)' >= 0$, strictly if any edge changes level. Compactness of each closed active set in $B_h$ times the rate box gives a uniform gap $delta_h>0$ for these changing slopes. A slope annihilating $S$ takes the same linear value at $x in P$ as at $c$, so it cannot be active below $m_h$ there.
+*Strict drift.* Write $q_e=r dot v_e$ for an active slope. If any $q_e!=0$, there is an ascending edge. Choose one, $f$, minimizing $r dot y_f$ among ascending edges. By endotacticity every descending edge starts strictly higher. Thus its monomial is at most $h^(H_0) x^(y_f)$, and
+$ r dot dot(x) >= x^(y_f) (ell_f q_f - h^(H_0) sum_e b_e abs(q_e)) . $
+There are finitely many slopes and edges, so choose $0<h_0<1$ making every such bracket positive for $0<h<=h_0$. At fixed $h$, compactness of the closed active sets in $B_h$ and the rate box gives a uniform gap $delta_h>0$ for these slopes. If $r$ annihilates $S$, its branch has the same value throughout $P$ as at $c$, so it cannot be active below $m_h$ there.
 
 *Descent.* Along an absolutely continuous path the finite minimum is absolutely continuous. Almost everywhere its derivative equals that of any active branch, since their difference has a local minimum of zero. This proves invariance of $K_h inter P$ by boundary exclusion. Take $h_n=h_0^(n+1)$. Then $K_(h_(n+1)) subset.eq B_(h_n)$. Invariance at scale $n+1$ keeps the path inside the box at scale $n$. Until it reaches $K_(h_n)$ the minimum increases at speed at least $delta_(h_n)$ almost everywhere. A time budget for this step is
 $ 1 + (m_(h_n)-min_(B_(h_n)) F_(h_n))/delta_(h_n) . $
@@ -160,7 +162,7 @@ Take $s=t-d tau$ and $R=C_d G$. #done
 #pagebreak(weak: true)
 = Averaging the fluxes
 
-We now use weak reversibility. Fix the constants of Lemma 3, set $h=d tau$, and for $t>=0$ write $a=h+t$ and $I_t=[a,a+tau]$. Define
+The graph condition will enter through Proposition 2. Fix the constants of Lemma 3, set $h=d tau$, and for $t>=0$ write $a=h+t$ and $I_t=[a,a+tau]$. Define
 $ z(t)=1/tau integral_(I_t) x(r) dif r, quad
   hat(k)_e (t)=(integral_(I_t) k_e (r)x(r)^(y_e) dif r)/(tau z(t)^(y_e)). $ <average>
 Thus we average each edge's actual flux and divide by the source monomial evaluated at the averaged state. The order of these operations matters.
@@ -213,37 +215,42 @@ This constructs a global positive solution in $P$.
 $ 2A+B arrow.r 2B+C arrow.r 2C+D arrow.r 2D+A arrow.r 2A+B . $
 Each reaction conserves total mass. The first three reaction vectors restricted to the first three coordinates form the columns of
 $ mat(-2,0,1; 1,-2,0; 1,1,-2), quad "with determinant" -5. $
-Thus the positive class of mass one is the entire open simplex. Theorem 1 applies to every interior start, with the same floor across that simplex.
+The unit-mass class is the open simplex, with one floor for all starts by Theorem 1.
 
-Number the arrows in displayed order. During each unit period run them in order $4,3,2,1$, each at rate one for a quarter-period, all others off. Every unit window gives each edge activity $1/4$. Starting at $(1/2,1/2,0,0)$, only arrow 1 can fire during the first period. It produces $C$. In the second period the first two slots still require $D$, but now arrow 2 produces $D$. Hence $D(1)=0<D(2)$. On the closed simplex each slot has a Lipschitz field and preserves nonnegativity. Continuous dependence as positive starts approach this boundary point gives unbounded $D(2)/D(1)$. Even one full preliminary window need not suffice in Lemma 3.
+In each unit period run the arrows in reverse order, each alone at rate one for a quarter. Each has activity $1/4$ in every unit window. Start at $(1/2-r,1/2-r,r,r)$, $0<r<1/4$. Until time $3/4$ the first arrow is off, so $(C+D)'<=2(C+D)$ by the unit mass bound. In the last slot $D$ is constant. Thus $D(1)<=2r exp(3/2)$. By §5, production through the first arrow bounds $C(1)$ below independently of $r$, and retention does the same for $B(1)$. Production through the second arrow then bounds $D(2)$ away from zero. Hence $D(2)/D(1)$ is unbounded. One preliminary window need not suffice in Lemma 3.
 
-*Activity concentrated in short pulses.* On the pair $A ⇌ B$ from $(1,1)$ let both rates equal $2^n$ on $[n,n+2^(-n))$ for integers $n>=1$, and zero elsewhere. Every two-unit window contains a full pulse and meets at most three pulses of positive length. The activity is between one and three, but the total length of the active set is one. The state is constant and each reaction is always applicable, so the infinite-measure flux requirement of [#cite(8)] fails. Conversely, equal unit pulses on $[n^2,n^2+1)$ give a fair constant trajectory with arbitrarily long gaps.
+*Short pulses.* On $A ⇌ B$ from $(1,1)$ set both rates to $2^n$ on #box[$[n,n+2^(-n))$] for integers $n>=1$ and zero elsewhere. Every two-unit window contains a full pulse and meets at most three. Activity lies between one and three, yet the active set has measure one. The state is constant, so both reactions are always applicable and the flux requirement of [#cite(8)] fails. Conversely, unit pulses on #box[$[n^2,n^2+1)$] give a fair constant trajectory with arbitrarily long gaps.
 
-#result("Corollary 5 (periodic forcing).", [Suppose the network is conservative and weakly reversible. If the coefficients are nonnegative, measurable and $T$-periodic, with $0<integral_0^T k_e<infinity$ on each edge, every positive class has a positive $T$-periodic solution.])
+#result("Corollary 5 (periodic forcing).", [Suppose the network is conservative and weakly reversible. For $T>0$ let the measurable rates be nonnegative and $T$-periodic almost everywhere. If #box[$0< m_e = integral_0^T k_e < infinity$] for every edge, each positive class has a solution with #box[$x(t+T)=x(t)$] for all $t>=0$.])
 
-_Proof._ Set $k_(e,n)=min(k_e,n)+1/n$. For each $n$, Proposition 2 gives a nonempty compact convex set preserved by the period map. This map is continuous by the spatial Lipschitz bound and Grönwall's inequality. Brouwer's theorem gives a periodic solution $x_n$. The rates converge in $L^1[0,T]$. With $m_e=integral_0^T k_e$, all sufficiently large $n$ satisfy the same window bounds $m_e/2,2m_e$ for $tau=T$. Theorem 1 and periodicity give one lower bound at every phase, since each phase recurs after entry. A subsequence of $x_n (0)$ therefore converges in $P$. On the bounded class the monomial fields are bounded and Lipschitz. Subtracting the integral equations and applying Grönwall with integrable coefficient $C sum_e k_e$ gives uniform convergence on $[0,T]$ to the solution from this limit. Its endpoints agree. #done
+_Proof._ Every length-$T$ window has totals $m_e$. Fix the clock $u$ of §8 with #box[$W=u(T)=T+sum_e m_e$]. Add #box[$delta in [0,1]$] to each transformed rate. In original time this gives the periodic rates #box[$k_e+delta u'$] with totals #box[$m_e+delta W$].
+
+Let $F(delta,z)$ be the endpoint from $z in P$ at clock time $W$. The shifted rates lie in $[0,2]$, so the field is uniformly Lipschitz in state and shift on the bounded class. Grönwall's inequality gives joint continuity of $F$. For $delta>0$ the box $[delta,2]^E$ gives a compact convex invariant set by Proposition 2. Brouwer's theorem gives a fixed point on that set. In original time the solution returns at $T$ and hence is periodic by uniqueness.
+
+Theorem 1 with bounds $m_e$ and $m_e+W$ gives a common eventual floor. Each fixed point recurs after entry, so all lie in one compact subset of $P$ by conservation. The closed set of fixed pairs in the product of $[0,1]$ with this compact set projects onto a closed set containing $(0,1]$, hence also zero. The resulting fixed point gives the desired periodic solution. #done
 
 #pagebreak(weak: true)
 = Scope and verification
 
-*Beyond weak reversibility.* In §§5–8 the only use of the graph hypothesis is Proposition 2. Substituting [#cite(5), Theorem 2.2] at that step gives the same intermittent conclusion for conservative ordinary endotactic networks with integer complexes. The integer condition supplies a full input factor in the loss estimate. The argument gives no attraction or uniqueness assertion for the periodic orbit in Corollary 5.
+*Ordinary endotactic networks.* Theorem 1 and Corollary 5 hold for conservative endotactic networks with integer complexes. The graph condition enters through Proposition 2, proved in §4 under exactly this hypothesis. Integer inputs allow the factorization in §5. For example, #box[$2A arrow.r A+B arrow.l 2B$] has no return path. In directions separating $A$ and $B$, the lower source ascends and the higher descends. Corollary 5 asserts existence, without claiming attraction, uniqueness of the orbit or minimal period $T$.
 
-*Formal coverage.* Lean 4.34.1 checks Theorem 1 for weakly reversible networks, its bounded case, the delayed comparison and the transfer through the averaged equation. The positive-box proof uses the affine family of [#cite(4)]. For the change of time, the Stieltjes measure of $s-u^(-1)(s)$ gives the null-set property. Continuity of the effective rates, the endotactic extension and Corollary 5 are written deductions.
+*Formal verification.* The #link("https://github.com/tpicou/publicMaths/tree/main/intermittent-permanence")[standalone Lean 4.34.1 project] uses the affine construction of [#cite(4)]. For Brouwer's theorem it adapts the #link("https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c")[cubical proof by harfe] and uses nearest-point projection to handle lower-dimensional convex sets.
 
 #block(breakable: false)[
-#set text(size: 10.5pt)
-#table(columns: (1.1fr, 1.8fr), inset: (x: 5pt, y: 3.8pt), stroke: none,
+#set text(size: 10.35pt)
+#table(columns: (1fr, 1.8fr), inset: (x: 5pt, y: 3pt), stroke: none,
   table.hline(stroke: 0.6pt + ink),
   [*Statement*], [*Lean declaration in #raw("Maths.Reaction")*],
   table.hline(stroke: 0.35pt + ink),
   [Theorem 1], [#raw("weaklyReversible_integrated_permanence")],
-  [Bounded case], [#raw("weaklyReversible_intermittent_permanence")],
-  [Proposition 2], [#raw("weaklyReversible_measurable_common_absorber")],
-  [Lemmas 3 and 4], [#raw("window_comparison"), #raw("window_average")],
+  [Proposition 2, extended], [#raw("endotactic_measurable_common_absorber")],
+  [Lemmas 3 and 4], [#raw("window_comparison"), #raw("window_average_exact")],
   [Change of time], [#raw("activity_clock"), #raw("activity_pullback"), #raw("activity_unique")],
+  [Corollary 5], [#raw("weaklyReversible_periodic_solution")],
+  [Endotactic extensions], [#raw("endotactic_integrated_permanence"), #raw("endotactic_periodic_solution")],
   table.hline(stroke: 0.6pt + ink),
 )]
-The accompanying #raw("ReadIntermittent.lean") checks the closed-window statement and a constant admissible schedule. The file #raw("replay.lean") checks the four-complex cycle and its full simplex. Lean's kernel replay covered 66 modules in the main proof, including 34 upstream mathematical modules and one import file. The axiom audit found only #raw("propext"), #raw("Classical.choice") and #raw("Quot.sound").
+#raw("ReadIntermittent.lean") checks Theorem 1 with closed windows. The examples in #raw("replay.lean") and its imports include the switching pair, the entry-time obstruction and the pulse estimates of §9. The audit of 1,426 declarations, including 1,092 theorems, found only #raw("propext"), #raw("Classical.choice") and #raw("Quot.sound"). All 83 modules passed kernel replay. A separate replay from an empty kernel included the imported libraries.
 
 #text(size: 10.4pt)[*Use of computational tools.* Theodore J Picou directed the project. OpenAI Codex agents developed the arguments, wrote and checked the Lean proofs, tested examples and drafted the manuscript.]
 

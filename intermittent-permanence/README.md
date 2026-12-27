@@ -1,6 +1,6 @@
 # Permanence of mass-action systems with intermittent reaction rates
 
-**Theodore J Picou** · December 26, 2026
+**Theodore J Picou** · December 26, 2026 · Revised December 27, 2026
 
 [Read the paper](proof.pdf) · [Typst source](proof.typ) · [Theorem 1 in Lean](ReadIntermittent.lean) · [Examples in Lean](replay.lean)
 
@@ -63,9 +63,11 @@ To rebuild the manuscript with Typst 0.15 and Libertinus Serif, run `typst compi
 | §9, Corollary 5 | [IntermittentPeriodic](Maths/Reaction/IntermittentPeriodic.lean) proves `weaklyReversible_periodic_solution` and `endotactic_periodic_solution`. |
 | §10, ordinary endotactic networks | [Endotactic](Maths/Reaction/Endotactic.lean) proves the direction criterion from weak reversibility and establishes strict drift. [IntermittentIntegrated](Maths/Reaction/IntermittentIntegrated.lean) proves `endotactic_integrated_permanence`. The [two-arrow example](replay.lean) has no return path and satisfies the broader criterion. |
 
-## Additional verification since the PDF
+## Formal verification
 
-The coverage note in §10 describes the original release. Lean now checks the continuity claim in Lemma 4, Corollary 5 and the ordinary endotactic extension. For the latter, the proof bounds the combined downward flux by a single upward reaction from a lower source. It constructs the positive-box absorber directly.
+Section 10 of the revised paper lists the main Lean declarations. The standalone audit checks 1,426 declarations, including 1,092 theorems. Only `propext`, `Classical.choice` and `Quot.sound` occur as axioms. All 83 modules passed kernel replay, and a second replay from an empty kernel included the external libraries.
+
+The proof covers the continuity claim in Lemma 4, Corollary 5 and the ordinary endotactic extension. In §4 a single ascending reaction from a lower source dominates the combined downward flux. This gives the strict drift used to construct the positive-box absorber.
 
 For periodic forcing, the coefficients may be periodic almost everywhere. Each reaction must have a positive finite integral over a period $T>0$. The conclusion gives a positive solution with $x(t+T)=x(t)$ at **every** forward time. Uniqueness of the periodic orbit, a least period of $T$ and attraction are outside this conclusion.
 
@@ -73,7 +75,7 @@ The formal proof uses one activity clock for every approximation. In that clock 
 
 The [switching pair](Maths/Reaction/IntermittentSwitch.lean) in §1 shows how freezing the state misses flux and why a compact positive set can lose forward invariance. The [entry-time example](Maths/Reaction/IntermittentEntry.lean) in §2 rules out a single deadline for the entire open class, even at constant unit rates.
 
-The [short pulses](Maths/Reaction/IntermittentShortPulses.lean) and [square-time pulses](Maths/Reaction/IntermittentSparse.lean) in §9 distinguish sliding activity bounds from infinite active time. The comparison to the cited definition of fairness is a reading of that reference.
+The [short pulses](Maths/Reaction/IntermittentShortPulses.lean) and [square-time pulses](Maths/Reaction/IntermittentSparse.lean) in §9 distinguish sliding activity bounds from infinite active time. The comparison with the cited definition of fairness remains a written argument.
 
 ## Attribution
 
