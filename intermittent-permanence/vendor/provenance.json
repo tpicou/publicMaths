@@ -1,0 +1,284 @@
+{
+  "repository": "openai/math",
+  "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "license": "Apache-2.0",
+  "modules": [
+    {
+      "path": "vendor/OAI/Analysis/MassAction/ActivityLimits.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/ActivityLimits.lean",
+      "upstream_git_blob_sha1": "17f8d450a1be2780b80993aa387b48208c5c1840",
+      "upstream_sha256": "0a37bbe13cd81047245e02b0a7aba6ad51615fe521a73cd8e7b435e34fb21599",
+      "local_sha256": "f7a7228f8d91d2c2b100feae0f3e5d9b8c0b479a33fe15d1b01c653782b71512",
+      "adaptation": "import Mathlib replaced by local import-only Imports module; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/AffineCertificates.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/AffineCertificates.lean",
+      "upstream_git_blob_sha1": "4fd504749ff8270f175f0dcda85c6d87d2bcceb5",
+      "upstream_sha256": "ba35bbd4f7463f7e9af6c4303cd6aa0cbe8d5e8504163045cc9e803c7c5e5288",
+      "local_sha256": "389fd593cd50804d3762a8a553c3b12111754f8293318a3a15cdb356133bca1a",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/AffineExistence.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/AffineExistence.lean",
+      "upstream_git_blob_sha1": "dfe4046e3fd5270de0cb4545f767501b6a7d1533",
+      "upstream_sha256": "435b26503bf1faa5d771a968f88dc0fd81b2ad35b8d5e71529df1b3746429786",
+      "local_sha256": "d58272eb439f311cf20cb5a8cff069f5d1e820793c18079bb630102a5fd2583d",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/AffineGlobalGluing.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/AffineGlobalGluing.lean",
+      "upstream_git_blob_sha1": "7b119d0698f7896ee389f9dd374708f58c665960",
+      "upstream_sha256": "9a34128d07adc834e3a72a62a03abe7d757edfa2ecd7fb50bae841e44c82c576",
+      "local_sha256": "eaa42ea046a7b2a5b3755a63854c6260b429289d7df291dbf12e5112d798b60f",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/AffineGluing.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/AffineGluing.lean",
+      "upstream_git_blob_sha1": "271ebab63537a88196c8634adbce5505ebf1f785",
+      "upstream_sha256": "4966ab7b554b6f0904dc789f257de98fdf73e4f2b36015200cefc122fafbe814",
+      "local_sha256": "4ce63bb92e7fdb6757fe6a81107b391fc9fa7b49c9202b746b6973d23db03790",
+      "adaptation": "import Mathlib replaced by local import-only Imports module; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/AffineLayers.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/AffineLayers.lean",
+      "upstream_git_blob_sha1": "b30625c726252abaad5f6d3d9d3340232dfb3bdc",
+      "upstream_sha256": "ecbe0539d180ecdca32671ff8149ae2676e644b8ec0667d6d4dbec78b4b93999",
+      "local_sha256": "3d2f033dc148d46d8eadd08a8df763a27efd5cb78a00d572e42f9e5436e1cdc6",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/AffineLocalBand.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/AffineLocalBand.lean",
+      "upstream_git_blob_sha1": "0887a6dab0b11aa70c0fd05f89c0675378a95c99",
+      "upstream_sha256": "e77ff037488eb730dd35d13ce4b0a3b4d49356c7e9b8233fa3b9f1d990ca54f3",
+      "local_sha256": "5a70797e11a5b84f95c2c4688f039a2bb893670c34d1f300d07ebe4f194721be",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/AffineLocalConstructor.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/AffineLocalConstructor.lean",
+      "upstream_git_blob_sha1": "754297e426d77f10bcc5b1f412012a522390ae46",
+      "upstream_sha256": "49947ce72a29043567ca090e58cc2783c045530485ab561c4cb7aafa6a89976b",
+      "local_sha256": "74c8eb7739a428ded21889d188ce0080e6ed3f08dde690ea56dbfeef9f0e2d7c",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/AffineLocalization.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/AffineLocalization.lean",
+      "upstream_git_blob_sha1": "dff63eb00cb0ad399df3bd4fca310af3570f7638",
+      "upstream_sha256": "6a96189f87b614afe423debe8adc7afffc87a468f2052c60a29006313a386c38",
+      "local_sha256": "422b1a9e7346806d36dc64fc5d77ebffac4d194a930aeff8132eef3ad21c9ae7",
+      "adaptation": "import Mathlib replaced by local import-only Imports module; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/AffineUniformCertificate.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/AffineUniformCertificate.lean",
+      "upstream_git_blob_sha1": "6e166506dc64f568d9fbebe3920c0720c1fb2fef",
+      "upstream_sha256": "bb268322dc5298d774a364b3c3384fe348b1b32701d2503da1ee9ffd1b11b9ed",
+      "local_sha256": "14017761e3f119d0255f937ee33e70a93ab89de139c105ff3be07f5158cf0f03",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/CoordinateEmbedding.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/CoordinateEmbedding.lean",
+      "upstream_git_blob_sha1": "d2f7b6060093fe17efe7f717c3e29edc8b8dc65b",
+      "upstream_sha256": "570cc3932fb556079a60e9476ff71ea2e6887da53a72d4e0436fd334ec5decaa",
+      "local_sha256": "74ec0fba3e96642b6989bdeba5a808609883dbfd3485a11dfec67f8471fa99f6",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/CutDecomposition.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/CutDecomposition.lean",
+      "upstream_git_blob_sha1": "2341b7872e14c14cc3d7c5d9f7c6303ca32a652f",
+      "upstream_sha256": "2665b0f77c67eceb2627425a9e7a499a49afcf1ed23559ca5ef99d2be168d5c8",
+      "local_sha256": "7a1e03874f321f27fe7bcc522ad420a41de67961bb8ac24a112492cf872f7562",
+      "adaptation": "import Mathlib replaced by local import-only Imports module; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/CutFlux.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/CutFlux.lean",
+      "upstream_git_blob_sha1": "6df43c4ff777b7f98e86b33b19b79afdb21d51d2",
+      "upstream_sha256": "de3b03283d6706c68fd025f6a16a7d6b63fac182e57767aedfb31905d5f5636a",
+      "local_sha256": "723fd0a928f96fadf0d3f6a1d63ba7c627014a0fe6a571fdd1fa0f20bf72cc4e",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/FixedMinimum.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/FixedMinimum.lean",
+      "upstream_git_blob_sha1": "ea022061f8604684066177ca0ec5bc52b0d26600",
+      "upstream_sha256": "4d446bbd1831f1c1c8149fead933db3aa3b29d0343f62d711a3060dc09939e77",
+      "local_sha256": "8341753a783a33202dd7709106fc0ac5fa22c44fb5e7ddc4c57e779ba8cf668d",
+      "adaptation": "import Mathlib replaced by local import-only Imports module; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/FixedMinimumEstimates.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/FixedMinimumEstimates.lean",
+      "upstream_git_blob_sha1": "b5611c776b3a4c8bc118ac62e726ed840ec7e041",
+      "upstream_sha256": "b5b7e6a144409b174e182a63a0bfa58c424cc0dde7eb73767d282036d52fce67",
+      "local_sha256": "ccf0c6aa619be6884e284319522c89b6c20e38d7436751f594c7ae5e2465865b",
+      "adaptation": "import Mathlib replaced by local import-only Imports module; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/GlueLocalCertificates.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/GlueLocalCertificates.lean",
+      "upstream_git_blob_sha1": "d7e6c5728422a01ca59bab5b5e48ef96e84acaac",
+      "upstream_sha256": "d904dae482e5637ba1d177c16ec2cb53b163f19cbf81ebb33e76f1c9e74b1956",
+      "local_sha256": "409e2219bc7c7ab3ea3082ba72410ff3634584c1c7a4898495ce669b1ee82852",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/IntervalGluing.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/IntervalGluing.lean",
+      "upstream_git_blob_sha1": "63a5e33d028ffcc3dae1eaea2837d7332fde1dff",
+      "upstream_sha256": "265287d8be8e6b66d8546af803d1d8773d1c1987b1b8b0aaa5f7e3f85393c2b2",
+      "local_sha256": "c7a4b9a0faf4a66754839a3d0be699242be7799395b488d937b42808a7ef4a06",
+      "adaptation": "import Mathlib replaced by local import-only Imports module; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/LayerSequence.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/LayerSequence.lean",
+      "upstream_git_blob_sha1": "b8c02782a79531f4f1d1e62a9ae71977692bb8c7",
+      "upstream_sha256": "87cea1de8b315d353d5568ac37c13669c70c16996af670f05c7ab63c5789e28f",
+      "local_sha256": "32f806167eee53b0baac685ad263d080a091492a7eb8ee750fe18b6fdf2e89ed",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/LocalCertificateRadius.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/LocalCertificateRadius.lean",
+      "upstream_git_blob_sha1": "51b63d2c56e1f7661d2bcf2e161ba05f007d43cf",
+      "upstream_sha256": "cb305484bee0f0e5eb531c76f31585ab15e75b34001e1c06f5552fb6888b5b55",
+      "local_sha256": "ec20ef860d13c464b1a35f0a91c1f4a8899553b2f095dd9a88105cd1a68346cd",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/MassActionFlux.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/MassActionFlux.lean",
+      "upstream_git_blob_sha1": "4606ee15bea3c2748b9ba8546a46dd97cb2c94e3",
+      "upstream_sha256": "388beb813c8a75e4277a63aece0d1d040237fa737e0495194d35312393b3a1b3",
+      "local_sha256": "0def6ae98b2fd7dcc9e6a4fb83a37d8499ed6a03d6c04faa139645bb10c276d7",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/Model.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/Model.lean",
+      "upstream_git_blob_sha1": "87629cc102803c1b7a8e52ebb403a6ddc9ff6259",
+      "upstream_sha256": "a9d86f6faa923fcfaf9e300ecf9a3f3ad221e0d32dcd90a03a52d46aac36858a",
+      "local_sha256": "794972e4fe0d7904c3a02606cd72e25d30746a2e8110b64800aa1c05b9d44511",
+      "adaptation": "import Mathlib replaced by local import-only Imports module; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/MonomialOrder.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/MonomialOrder.lean",
+      "upstream_git_blob_sha1": "e77480e3b09c294b25fe35d1414bb7c9dd8d2192",
+      "upstream_sha256": "fcbcd2345496456fcb5c812fc2daf9cd61ab4c9426e4ede790deb904581e78f4",
+      "local_sha256": "57fb2b5286812ed07b2347ef603a4f094afd2bafec203d1faeddf10bbc5346ad",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/NetworkBarrier.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/NetworkBarrier.lean",
+      "upstream_git_blob_sha1": "86cdf732dd1e5980ed2bda95e963c7f32e00f458",
+      "upstream_sha256": "fdb54812deaabd3fb0bdd3aeb73d85a2ac9180d7b032f49f59c53c13e2a766a3",
+      "local_sha256": "39d59559f9537eb30ae49326e474e32aaa09ff9f6d1803d4c8a97a58d4cccbe3",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/PlateauCertificate.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/PlateauCertificate.lean",
+      "upstream_git_blob_sha1": "89289ce75ac5e53dd86b924060e78f90da5719ae",
+      "upstream_sha256": "213a0616cbf6f10803501d23136e421670476a9487e74aca0184ef06afc0306a",
+      "local_sha256": "13834f26be25bbda1788db69b8e3a6019e88cc70d009ee27cf0bdf9b99cb15f1",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/PlateauGeometry.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/PlateauGeometry.lean",
+      "upstream_git_blob_sha1": "4bf25274543cddbee80304cf354df2ad022dbdfd",
+      "upstream_sha256": "49b9310fa6cdb5890462ae4770f67949b579c56cbe1eac42f2c0c6e613eb8b44",
+      "local_sha256": "9d936547e80db085db93c203bc87b9db20eba3ec26f6c023a6c303b88cbc6d61",
+      "adaptation": "import Mathlib replaced by three targeted imports; final blank line omitted"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/PolyhedronGeometry.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/PolyhedronGeometry.lean",
+      "upstream_git_blob_sha1": "954b32c7bc4e370a99b3619597e29c53228a2bbb",
+      "upstream_sha256": "0b61dfbf4a21c4cf1d98db5594b1710230397e57a0f5d3b79641f1c21f96ea97",
+      "local_sha256": "c52d42b3d22ea26fad4762e59b10021cd0481e81f9ceb468cff7f1b9d5c1a69b",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/PowerAsymptotics.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/PowerAsymptotics.lean",
+      "upstream_git_blob_sha1": "39994401ce2fc1543a75da8c41dd1d84878a8c1a",
+      "upstream_sha256": "77cbab5720a69bdd8a50917cbc8846222d5a1058e11ed6acd210ae29b238d042",
+      "local_sha256": "8dcf38e77255b829da7a68255b85e83ef2ec4a9a60c5392d47579499244477d1",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/ReciprocalBox.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/ReciprocalBox.lean",
+      "upstream_git_blob_sha1": "6984ab9ecda9218777a033999c4b1e8225a4e790",
+      "upstream_sha256": "d3b96276da67ca95385b3c222be1479cf61663f40ed14c61ad8cdd92ca9b3e59",
+      "local_sha256": "ba925975e0317876eba7c9a925459501a3e0ab2c439bc20a13679b6c7ea1830c",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/SignTolerance.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/SignTolerance.lean",
+      "upstream_git_blob_sha1": "8f55347c8ffc9212ad3abb660abd3595ebc4bf67",
+      "upstream_sha256": "8f640b6731ab8888a08b7bbeaaa03c818ec2829f8092e09b89962037dceb6f0a",
+      "local_sha256": "730044b6a1711be4c1db047362e3c99e2272321694f3aab136c088de062adf9a",
+      "adaptation": "import Mathlib replaced by local import-only Imports module; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/SmallParameter.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/SmallParameter.lean",
+      "upstream_git_blob_sha1": "e150ae0da44938fb8db5172679d438411c9035aa",
+      "upstream_sha256": "3399d0b4373442610bb3110b9e4def5589f16fef55a7b05b1096c9172dc5a4e9",
+      "local_sha256": "447b83c401a56ee1ace63e90f5365ef8dce8900bf8a7a81d850af11717fc16f0",
+      "adaptation": "import Mathlib replaced by local import-only Imports module; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/TypeFamily.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/TypeFamily.lean",
+      "upstream_git_blob_sha1": "0ef40d7ecf74bc8a9ccfb26e75cc0394c6a1ccdd",
+      "upstream_sha256": "e65e0832eae0ab1428533a242b077527fcfe2a8b1dc59c7f489045178fec2f2b",
+      "local_sha256": "8ec807fb4cfb82c5f7cfe9b1c0c7d43006ee3cb270f3f237925f0c05becc7227",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/TypeFamilyCertificate.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/TypeFamilyCertificate.lean",
+      "upstream_git_blob_sha1": "c36402942780ddd1c927a78914d8b23269a93f0a",
+      "upstream_sha256": "944743ae7887ecc6751bcbd236ff202fe487724059ce3dd51c7dc065cdbcaecf",
+      "local_sha256": "9ba22178e1584ffe7f0060cfc0d3c3286af6180544cf889186e15224028fc3e2",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/UniformAffineData.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/UniformAffineData.lean",
+      "upstream_git_blob_sha1": "4b855850a59658a4237c1c10f77ad335a70f3ae5",
+      "upstream_sha256": "8e37a8042964b978df8b3b2bf38ba6eb8a3c689454e9153e9723b79df6777ca8",
+      "local_sha256": "b9c30341ffcfa5dbca75b2ad7b8c73d28e0e6ad0296e85278b56af9528ab3729",
+      "adaptation": "no import changes; trailing blank-line normalization"
+    },
+    {
+      "path": "vendor/OAI/Analysis/MassAction/UniformOffsetDecay.lean",
+      "upstream_path": "lean/OAI/Analysis/MassAction/UniformOffsetDecay.lean",
+      "upstream_git_blob_sha1": "99b36658b059b51e41842989b8ed0cc1c01228d2",
+      "upstream_sha256": "b35c02686feaae5698d5c67ce064cff18765bbb9a4d2ab0b93a01ee0fa07c27f",
+      "local_sha256": "315a587c0e7e36b950aed8c7f8eeb0288ad97de4f9fa3fa4d938b787021c9d01",
+      "adaptation": "import Mathlib replaced by local import-only Imports module; trailing blank-line normalization"
+    }
+  ],
+  "local_import_module": {
+    "path": "vendor/OAI/Analysis/MassAction/Imports.lean",
+    "sha256": "94856659d22e5c9d39f92a485baeef3907c1a476dfe59ea8c49a5c9fcc1907bc",
+    "mathematical_declarations": 0
+  }
+}
