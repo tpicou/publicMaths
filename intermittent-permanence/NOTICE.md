@@ -20,3 +20,13 @@ adapts the integral-operator construction of Yury Kudryashov and Winston Yin in
 (Apache-2.0). It uses the same complete function space and fixed-point
 infrastructure with almost-everywhere bounds and path integrability.
 The [Lake manifest](lake-manifest.json) pins all external dependencies.
+
+## Brouwer fixed point theorem
+
+The three files in [IntermittentBrouwer](Maths/Reaction/IntermittentBrouwer)
+adapt the cubical Sperner lemma and its application to the unit cube from
+[harfe's fixed-point formalization](https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c).
+Each file identifies the upstream source, carries its MIT license and
+copyright notice, and describes the changes for Lean 4.34.1.
+The [extension to compact convex sets](Maths/Reaction/IntermittentBrouwer.lean)
+uses nearest-point projection and allows sets of lower affine dimension.

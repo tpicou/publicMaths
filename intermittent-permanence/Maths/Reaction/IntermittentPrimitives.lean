@@ -83,9 +83,10 @@ private theorem clock_ac {m : ℕ} {p : Fin m → ℝ → ℝ} {a b : ℝ}
 
 /-- Integrate each rate separately, then use the sum of all the
 primitives plus elapsed time as the new time variable. -/
-theorem activity_primitives {m : ℕ} (U η : Fin m → ℝ) (τ : ℝ) (k : ℝ → Fin m → ℝ)
+theorem activity_primitives_with_speed {m : ℕ} (U η : Fin m → ℝ) (τ : ℝ) (k : ℝ → Fin m → ℝ)
     (hη : ∀ e, 0 < η e) (hτ : 0 < τ) (hk : ActivityRates U η τ k) :
-    ∃ (u : ℝ ≃o ℝ) (v : ℝ → ℝ) (p : Fin m → ℝ → ℝ), ActivityPrimitives k U η τ u v p := by
+    ∃ (u : ℝ ≃o ℝ) (p : Fin m → ℝ → ℝ),
+      ActivityPrimitives k U η τ u (fun t => 1 + ∑ e, k t e) p := by
   let f (e : Fin m) := (Ici 0).indicator (fun r => k r e)
   have hf (e : Fin m) : LocallyIntegrable (f e) volume :=
     activity_extension_integrable (hη e) hτ (fun t ht => hk.lower t ht e)
@@ -114,7 +115,6 @@ theorem activity_primitives {m : ℕ} (U η : Fin m → ℝ) (τ : ℝ) (k : ℝ
     rw [uIcc_of_le (le_add_of_nonneg_right hτ.le)] at hr
     exact heq e r (ha.trans hr.1)
   let F (t : ℝ) := t + ∑ e, p e t
-  let v (t : ℝ) := 1 + ∑ e, k t e
   have hcont (e : Fin m) : Continuous (p e) := continuous_primitive_of_locallyIntegrable (hf e)
   have hc : Continuous F := continuous_id.add (continuous_finsetSum _ (fun e _ => hcont e))
   have hz : F 0 = 0 := by simp [F, p, primitive]
@@ -124,7 +124,7 @@ theorem activity_primitives {m : ℕ} (U η : Fin m → ℝ) (τ : ℝ) (k : ℝ
     rw [hsub]
     exact le_add_of_nonneg_right (Finset.sum_nonneg fun e _ => sub_nonneg.mpr (hp e hab))
   obtain ⟨u, hu, hlip⟩ := clock_of_expansion hc hz hinc
-  refine ⟨u, v, p, ?_, ?_, hlip, ?_, ?_, hp, ?_, ?_, ?_⟩
+  refine ⟨u, p, ?_, ?_, hlip, ?_, ?_, hp, ?_, ?_, ?_⟩
   · rw [hu, hz]
   · intro t ht
     rw [hu]
@@ -155,5 +155,11 @@ theorem activity_primitives {m : ℕ} (U η : Fin m → ℝ) (τ : ℝ) (k : ℝ
     rw [hu, ← sub_le_iff_le_add', hsub, add_sub_cancel_left]
     apply add_le_add le_rfl
     exact Finset.sum_le_sum fun e _ => (hwin a ha e).le.trans (hk.upper a ha e)
+
+theorem activity_primitives {m : ℕ} (U η : Fin m → ℝ) (τ : ℝ) (k : ℝ → Fin m → ℝ)
+    (hη : ∀ e, 0 < η e) (hτ : 0 < τ) (hk : ActivityRates U η τ k) :
+    ∃ (u : ℝ ≃o ℝ) (v : ℝ → ℝ) (p : Fin m → ℝ → ℝ), ActivityPrimitives k U η τ u v p := by
+  obtain ⟨u, p, hp⟩ := activity_primitives_with_speed U η τ k hη hτ hk
+  exact ⟨u, _, p, hp⟩
 
 end Maths.Reaction

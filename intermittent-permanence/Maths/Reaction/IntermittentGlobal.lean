@@ -14,7 +14,7 @@ open scoped BigOperators NNReal
 /-- A coordinate of a positive state is bounded by its conserved total
 divided by that coordinate's weight. Summing these bounds avoids any
 nonempty dimension hypothesis. -/
-private theorem conserved_class_bound {d m : ℕ} (source target : Fin m → Fin d → ℕ)
+theorem conserved_class_bound {d m : ℕ} (source target : Fin m → Fin d → ℕ)
     (c w : Fin d → ℝ) (hc : ∀ i, 0 < c i) (hw : ∀ i, 0 < w i)
     (hcons : ∀ e, (∑ i, w i * reactionVector source target e i) = 0) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ z ∈ positiveStoichiometricClass source target c, ‖z‖ ≤ B := by

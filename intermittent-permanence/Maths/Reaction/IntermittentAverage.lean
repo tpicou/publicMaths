@@ -129,6 +129,39 @@ private theorem windowFlux_integrable {x : ℝ → Fin d → ℝ} {a τ : ℝ}
   apply hk.mul_continuousOn
   exact continuousOn_finsetProd _ fun i _ => ((continuous_apply i).comp_continuousOn hx).pow _
 
+/-- The integrand need only be integrable on each forward window. Extend
+it by zero so both endpoints can be evaluated in one continuous primitive. -/
+private theorem window_integral_continuous {f : ℝ → ℝ} {τ h : ℝ}
+    (hτ : 0 < τ) (hh : 0 ≤ h)
+    (hf : ∀ a, 0 ≤ a → IntervalIntegrable f volume a (a+τ)) :
+    ContinuousOn (fun t => ∫ r in h+t..h+t+τ, f r) (Ici 0) := by
+  let g := (Ici 0).indicator f
+  have hg : LocallyIntegrable g volume := by
+    intro x
+    let a := max 0 (x - τ/2)
+    have hI : IntegrableOn f (Icc a (a+τ)) volume :=
+      (intervalIntegrable_iff_integrableOn_Icc_of_le (le_add_of_nonneg_right hτ.le)).mp
+        (hf a (le_max_left _ _))
+    refine ⟨Ioo (x - τ/2) (x + τ/2), Ioo_mem_nhds (by linarith) (by linarith), ?_⟩
+    apply (integrableOn_indicator_iff measurableSet_Ici).mpr
+    apply hI.mono_set
+    intro y hy
+    have hy' : y < x + τ/2 := hy.2.2
+    exact ⟨max_le hy.1 hy.2.1.le, by linarith [show x - τ/2 ≤ a from le_max_right _ _]⟩
+  have hgi (a b : ℝ) : IntervalIntegrable g volume a b :=
+    (hg.integrableOn_isCompact isCompact_uIcc).intervalIntegrable
+  have hF := intervalIntegral.continuous_primitive hgi 0
+  have ha : Continuous (fun t : ℝ => h+t) := continuous_const.add continuous_id'
+  apply ((hF.comp (ha.add_const τ)).sub (hF.comp ha)).continuousOn.congr
+  intro t ht
+  change (∫ r in h+t..h+t+τ, f r) =
+    (∫ r in (0:ℝ)..h+t+τ, g r) - ∫ r in (0:ℝ)..h+t, g r
+  rw [intervalIntegral.integral_interval_sub_left (hgi _ _) (hgi _ _)]
+  apply intervalIntegral.integral_congr
+  intro r hr
+  rw [uIcc_of_le (le_add_of_nonneg_right hτ.le)] at hr
+  exact (Set.indicator_of_mem (show r ∈ Ici 0 from (add_nonneg hh ht).trans hr.1) f).symm
+
 /-- Only the integrated rate bounds are used in this comparison. -/
 private theorem windowFlux_bounds {x : ℝ → Fin d → ℝ} {z : Fin d → ℝ}
     {a τ R η U : ℝ} (hτ : 0 < τ) (hR : 1 ≤ R)
@@ -221,13 +254,26 @@ private theorem average_velocity (source target : Fin m → Fin d → ℕ)
   dsimp only [reactionVector]
   field_simp
 
-private noncomputable def rateLower (source : Fin m → Fin d → ℕ)
-    (η : Fin m → ℝ) (τ R : ℝ) (e : Fin m) : ℝ :=
-  η e / (τ * (∏ i, R ^ source e i))
-
-private noncomputable def rateUpper (source : Fin m → Fin d → ℕ)
-    (U : Fin m → ℝ) (τ R : ℝ) (e : Fin m) : ℝ :=
-  U e * (∏ i, R ^ source e i) / τ
+/-- Lemma 4. The two formulas specify the averaged path and the effective
+rates on forward time. The path admits a C¹ extension to the line, so
+its pointwise equation includes the right derivative at zero. -/
+structure ExactWindowAverage (source target : Fin m → Fin d → ℕ) (lo hi : Fin m → ℝ)
+    (τ R : ℝ) (c : Fin d → ℝ) (k : ℝ → Fin m → ℝ) (x : ℝ → Fin d → ℝ)
+    (k' : ℝ → Fin m → ℝ) (z : ℝ → Fin d → ℝ) : Prop where
+  mean : ∀ t, 0 ≤ t → let a := (d : ℝ)*τ+t
+    z t = τ⁻¹ • (∫ r in a..a+τ, x r)
+  rates : ∀ t, 0 ≤ t → ∀ e, let a := (d : ℝ)*τ+t
+    k' t e = (∫ r in a..a+τ, k r e * (∏ j, x r j ^ source e j)) /
+      (τ * (∏ j, z t j ^ source e j))
+  continuous_rates : ContinuousOn k' (Ici 0)
+  smooth : ContDiff ℝ 1 z
+  box : ∀ t, 0 ≤ t → InRateBox lo hi (k' t)
+  class_mem : ∀ t, 0 ≤ t → z t ∈ positiveStoichiometricClass source target c
+  endpoint : ∀ t, 0 ≤ t → let a := (d : ℝ)*τ+t
+    HasDerivAt z (τ⁻¹ • (x (a+τ) - x a)) t
+  ode : ∀ t, 0 ≤ t → HasDerivAt z (massAction source target (k' t) (z t)) t
+  comparison : ∀ t, 0 ≤ t → let a := (d : ℝ)*τ+t
+    ∀ r ∈ Icc a (a+τ), ∀ i, z t i ≤ R * x r i ∧ x r i ≤ R * z t i
 
 /-- The moving average and effective rates on a specified trajectory.
 A positive lower bound on an interval integral already implies interval
@@ -242,12 +288,9 @@ private theorem average_of_integrated_rates (source target : Fin m → Fin d →
     (hclass : ∀ t, 0 ≤ t → x t ∈ positiveStoichiometricClass source target c)
     (hratio : WindowRatio x τ R) :
     ∃ (k' : ℝ → Fin m → ℝ) (z : ℝ → Fin d → ℝ),
-      (∀ᵐ t, 0 ≤ t → InRateBox (rateLower source η τ R) (rateUpper source U τ R) (k' t)) ∧
-      (∀ a b, 0 ≤ a → a ≤ b → AbsolutelyContinuousOnInterval z a b) ∧
-      (∀ᵐ t, 0 ≤ t → HasDerivAt z (massAction source target (k' t) (z t)) t) ∧
-      z 0 ∈ positiveStoichiometricClass source target c ∧
-      (∀ t, 0 ≤ t → ∀ i, z t i ≤ R * x ((d : ℝ)*τ+t) i ∧
-        x ((d : ℝ)*τ+t) i ≤ R * z t i) := by
+      ExactWindowAverage source target
+        (fun e => η e / (τ * R ^ (∑ i, source e i)))
+        (fun e => U e / τ * R ^ (∑ i, source e i)) τ R c k x k' z := by
   let h := (d : ℝ) * τ
   have hh : 0 ≤ h := mul_nonneg (Nat.cast_nonneg _) hτ.le
   let X (r : ℝ) := x (max r 0)
@@ -258,10 +301,10 @@ private theorem average_of_integrated_rates (source target : Fin m → Fin d →
     (τ * (∏ j, z t j ^ source e j))
   have hac (t : ℝ) (ht : 0 ≤ t) : AbsolutelyContinuousOnInterval x (h+t) (h+t+τ) :=
     hx.ac _ _ (add_nonneg hh ht) (le_add_of_nonneg_right hτ.le)
-  have hki (t : ℝ) (ht : 0 ≤ t) (e : Fin m) :
-      IntervalIntegrable (fun r => k r e) volume (h+t) (h+t+τ) :=
+  have hki (a : ℝ) (ha : 0 ≤ a) (e : Fin m) :
+      IntervalIntegrable (fun r => k r e) volume a (a+τ) :=
     intervalIntegral.intervalIntegrable_of_integral_ne_zero
-      ((hη e).trans_le (hl _ (add_nonneg hh ht) e)).ne'
+      ((hη e).trans_le (hl a ha e)).ne'
   have hz (t : ℝ) (ht : 0 ≤ t) : z t = windowMean x (h+t) τ := by
     apply congrArg (fun v => τ⁻¹ • v)
     apply intervalIntegral.integral_congr
@@ -277,26 +320,73 @@ private theorem average_of_integrated_rates (source target : Fin m → Fin d →
   have hzpos (t : ℝ) (ht : 0 ≤ t) (i : Fin d) : 0 < z t i := by
     have hlt := (hx.pos _ (add_nonneg hh ht) i).trans_le (hleft t ht i).2
     exact pos_of_mul_pos_right hlt (zero_le_one.trans hR)
-  refine ⟨k', z, ?_, ?_, ?_, ⟨hzpos 0 le_rfl, ?_⟩, hleft⟩
-  · apply Filter.Eventually.of_forall
-    intro t ht e
-    have ha := add_nonneg hh ht
-    exact windowFlux_bounds hτ hR (hac t ht).continuousOn
-      (fun r hr => hx.pos r (ha.trans hr.1)) (hzpos t ht) (hcmp t ht) (hki t ht e)
-      (by filter_upwards [hnn] with r hkr hr; exact hkr (ha.trans hr.1) e)
-      (hl _ ha e) (hu _ ha e) (source e)
-  · intro a b _ _
-    exact (windowMean_contDiff hX h τ).contDiffOn.absolutelyContinuousOnInterval
-  · apply Filter.Eventually.of_forall
-    intro t ht
+  have hzc : ContDiff ℝ 1 z := windowMean_contDiff hX h τ
+  have hend (t : ℝ) (ht : 0 ≤ t) :
+      HasDerivAt z (τ⁻¹ • (x (h+t+τ) - x (h+t))) t := by
     have ha := add_nonneg hh ht
     have hd := windowMean_hasDerivAt hX h τ t
-    rw [hXeq _ (add_nonneg ha hτ.le), hXeq _ ha,
-      average_velocity source target ha hτ (hac t ht) hx.ode (hki t ht) (hzpos t ht)] at hd
+    rw [hXeq _ (add_nonneg ha hτ.le), hXeq _ ha] at hd
     exact hd
-  · rw [hz 0 le_rfl]
-    exact windowMean_affine hτ (hac 0 le_rfl).continuousOn.intervalIntegrable
-      (fun r hr => (hclass r ((add_nonneg hh le_rfl).trans hr.1)).2)
+  refine ⟨k', z, hz, fun _ _ _ => rfl, ?_, hzc, ?_, ?_, hend, ?_, hcmp⟩
+  · apply continuousOn_pi.mpr
+    intro e
+    have hf : ContinuousOn (fun t => windowFlux x (h+t) τ (fun r => k r e) (source e))
+        (Ici 0) :=
+      window_integral_continuous hτ hh (fun a ha => windowFlux_integrable
+        (hx.ac _ _ ha (le_add_of_nonneg_right hτ.le)).continuousOn (hki a ha e) (source e))
+    have hden : ContinuousOn (fun t => τ * (∏ j, z t j ^ source e j)) (Ici 0) :=
+      continuousOn_const.mul (continuousOn_finsetProd _ fun j _ =>
+        ((continuous_apply j).comp_continuousOn hzc.continuous.continuousOn).pow _)
+    exact hf.div hden (fun t ht => (mul_pos hτ
+      (Finset.prod_pos fun j _ => pow_pos (hzpos t ht j) _)).ne')
+  · intro t ht e
+    have ha := add_nonneg hh ht
+    simpa only [Finset.prod_pow_eq_pow_sum, div_mul_eq_mul_div] using
+      windowFlux_bounds hτ hR (hac t ht).continuousOn
+        (fun r hr => hx.pos r (ha.trans hr.1)) (hzpos t ht) (hcmp t ht) (hki _ ha e)
+        (by filter_upwards [hnn] with r hkr hr; exact hkr (ha.trans hr.1) e)
+        (hl _ ha e) (hu _ ha e) (source e)
+  · intro t ht
+    refine ⟨hzpos t ht, ?_⟩
+    rw [hz t ht]
+    exact windowMean_affine hτ (hac t ht).continuousOn.intervalIntegrable
+      (fun r hr => (hclass r ((add_nonneg hh ht).trans hr.1)).2)
+  · intro t ht
+    have ha := add_nonneg hh ht
+    have hd := hend t ht
+    rw [average_velocity source target ha hτ (hac t ht) hx.ode (hki _ ha) (hzpos t ht)] at hd
+    exact hd
+
+/-- The exact averaged equation for a bounded schedule. The effective
+rates are continuous, and the bounds use each edge's own source degree. -/
+theorem window_average_exact (source target : Fin m → Fin d → ℕ)
+    {M η : Fin m → ℝ} {τ B R : ℝ} (hη : ∀ e, 0 < η e) (hτ : 0 < τ) (hR : 1 ≤ R)
+    {c : Fin d → ℝ} {k : ℝ → Fin m → ℝ} {x : ℝ → Fin d → ℝ}
+    (hk : WindowRates M η τ k) (hx : WindowPath source target B k x)
+    (hclass : ∀ t, 0 ≤ t → x t ∈ positiveStoichiometricClass source target c)
+    (hratio : WindowRatio x τ R) :
+    ∃ (k' : ℝ → Fin m → ℝ) (z : ℝ → Fin d → ℝ),
+      ExactWindowAverage source target
+        (fun e => η e / (τ * R ^ (∑ i, source e i)))
+        (fun e => M e * R ^ (∑ i, source e i)) τ R c k x k' z := by
+  have hnn : ∀ᵐ t, 0 ≤ t → ∀ e, 0 ≤ k t e := by
+    filter_upwards [hk.box] with r hkr hr e
+    exact (hkr hr e).1
+  have hu (a : ℝ) (ha : 0 ≤ a) (e : Fin m) : (∫ r in a..a+τ, k r e) ≤ M e * τ := by
+    have hki : IntervalIntegrable (fun r => k r e) volume a (a+τ) :=
+      intervalIntegral.intervalIntegrable_of_integral_ne_zero
+        ((hη e).trans_le (hk.lower a ha e)).ne'
+    have hle := intervalIntegral.integral_mono_ae_restrict
+      (le_add_of_nonneg_right hτ.le) hki
+      (intervalIntegrable_const (c := M e)) (by
+        apply (ae_restrict_iff' measurableSet_Icc).mpr
+        filter_upwards [hk.box] with r hkr hr
+        exact (hkr (ha.trans hr.1) e).2)
+    simpa only [intervalIntegral.integral_const, add_sub_cancel_left, smul_eq_mul,
+      mul_comm τ] using hle
+  simpa only [mul_div_cancel_right₀ _ hτ.ne'] using
+    average_of_integrated_rates source target (U := fun e => M e * τ)
+      hη hτ hR hnn hk.lower hu hx hclass hratio
 
 /-- A window ratio after a fixed delay yields a new trajectory of the same
 network in a strictly positive box chosen before the trajectory. The initial
@@ -318,31 +408,22 @@ theorem window_average (source target : Fin m → Fin d → ℕ)
         z 0 ∈ positiveStoichiometricClass source target c ∧
         (∀ t, 0 ≤ t → ∀ i, z t i ≤ R * x ((d : ℝ)*τ+t) i ∧
           x ((d : ℝ)*τ+t) i ≤ R * z t i) := by
-  let U (e : Fin m) := M e * τ
-  have hC (e : Fin m) : 1 ≤ ∏ i, R ^ source e i :=
-    Finset.one_le_prod₀ (fun i _ => one_le_pow₀ hR)
-  refine ⟨rateLower source η τ R, rateUpper source U τ R, ?_, ?_, ?_⟩
+  have hC (e : Fin m) : 1 ≤ R ^ (∑ i, source e i) := one_le_pow₀ hR
+  refine ⟨fun e => η e / (τ * R ^ (∑ i, source e i)),
+    fun e => M e * R ^ (∑ i, source e i), ?_, ?_, ?_⟩
   · intro e
     exact div_pos (hη e) (mul_pos hτ (zero_lt_one.trans_le (hC e)))
   · intro e
-    have hnum : η e ≤ U e * (∏ i, R ^ source e i) :=
-      (hηM e).trans (le_mul_of_one_le_right (mul_pos (hM e) hτ).le (hC e))
-    exact div_le_div₀ ((hη e).le.trans hnum) hnum hτ (le_mul_of_one_le_right hτ.le (hC e))
+    calc
+      _ ≤ η e / τ := div_le_div_of_nonneg_left (hη e).le hτ
+        (le_mul_of_one_le_right hτ.le (hC e))
+      _ ≤ M e := (div_le_iff₀ hτ).mpr (hηM e)
+      _ ≤ _ := le_mul_of_one_le_right (hM e).le (hC e)
   · intro c k x hk hx hclass hratio
-    apply average_of_integrated_rates source target hη hτ hR _ hk.lower _ hx hclass hratio
-    · filter_upwards [hk.box] with r hkr hr e
-      exact (hkr hr e).1
-    · intro a ha e
-      have hki : IntervalIntegrable (fun r => k r e) volume a (a+τ) :=
-        intervalIntegral.intervalIntegrable_of_integral_ne_zero
-          ((hη e).trans_le (hk.lower a ha e)).ne'
-      have hle := intervalIntegral.integral_mono_ae_restrict
-        (le_add_of_nonneg_right hτ.le) hki
-        (intervalIntegrable_const (c := M e)) (by
-          apply (ae_restrict_iff' measurableSet_Icc).mpr
-          filter_upwards [hk.box] with r hkr hr
-          exact (hkr (ha.trans hr.1) e).2)
-      simpa only [intervalIntegral.integral_const, add_sub_cancel_left, smul_eq_mul,
-        mul_comm τ, U] using hle
+    obtain ⟨k', z, h⟩ := window_average_exact source target hη hτ hR hk hx hclass hratio
+    exact ⟨k', z, Filter.Eventually.of_forall h.box,
+      fun _ _ _ _ => h.smooth.contDiffOn.absolutelyContinuousOnInterval,
+      Filter.Eventually.of_forall h.ode, h.class_mem 0 le_rfl,
+      fun t ht => h.comparison t ht _ ⟨le_rfl, le_add_of_nonneg_right hτ.le⟩⟩
 
 end Maths.Reaction

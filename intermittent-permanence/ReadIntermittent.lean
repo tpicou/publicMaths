@@ -1,4 +1,4 @@
-import Maths.Reaction.IntermittentIntegrated
+import Maths.Reaction.IntermittentPeriodic
 
 /-! Reader for *Permanence of mass-action systems with intermittent reaction rates*.
 Run from the repository root as described in README.md. -/
@@ -62,5 +62,13 @@ theorem constant_schedule {m : ℕ} (τ : ℝ) (η U : Fin m → ℝ) (hτ : 0 <
 #print axioms activity_clock
 #print axioms activity_pullback
 #print axioms activity_unique
+#print axioms window_average_exact
+#print axioms WeaklyReversible.endotactic
+#print axioms endotactic_measurable_common_absorber
+#print axioms endotactic_intermittent_permanence
+#print axioms endotactic_integrated_permanence
+#print axioms intermittent_brouwer
+#print axioms weaklyReversible_periodic_solution
+#print axioms endotactic_periodic_solution
 
 end IntermittentPaper

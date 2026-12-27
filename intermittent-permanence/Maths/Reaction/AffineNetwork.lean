@@ -1,4 +1,4 @@
-import Maths.Reaction.StrictFlux
+import Maths.Reaction.Endotactic
 import OAI.Analysis.MassAction.AffineExistence
 import OAI.Analysis.MassAction.UniformAffineData
 import OAI.Analysis.MassAction.NetworkBarrier
@@ -27,7 +27,8 @@ structure NetworkAffineData {d m : ℕ} (source target : Fin m → Fin d → ℕ
   h₀_lt_one : h₀ < 1
   reference_pos : ∀ i, 0 < c i
   reference_small : ∀ h, 0 < h → h ≤ h₀ → ∀ i, |Real.log (c i)/Real.log h| < H
-  rate_gap : ∀ h, 0 < h → h ≤ h₀ → ∀ e, h^H*(∑ f, hi f) < lo e
+  projected_gap : ∀ h, 0 < h → h ≤ h₀ → ∀ j,
+    ProjectedGap lo hi (projectedEdge source target (slope j)) (h^H)
   activity : ∀ h, 0 < h → h ≤ h₀ → ∀ p : Fin d → ℝ,
     (∀ i, |p i| ≤ 1) → ∀ j : Fin n,
     OAI.Problem326.AffineActive slope (fun j => offset j h) (fun i => h^p i) j →
@@ -62,15 +63,14 @@ theorem exists_networkAffineData {d m : ℕ}
     have ht : Tendsto (fun h : ℝ => |Real.log (c i)/Real.log h|) (𝓝[>] 0) (𝓝 0) := by
       simpa using (OAI.Problem326.tendsto_log_coordinate_div_log (c i)).abs
     exact ht.eventually_lt_const hH
-  have hrates : ∀ᶠ h : ℝ in 𝓝[>] 0, ∀ e, h^H*(∑ f, hi f) < lo e := by
-    apply Filter.eventually_all.mpr
-    intro e
-    have ht := (OAI.Problem326.tendsto_positive_rpow_nhdsGT_zero hH).mul_const (∑ f, hi f)
-    exact (show Tendsto (fun h : ℝ => h^H*(∑ f, hi f)) (𝓝[>] 0) (𝓝 0) by
-      simpa using ht).eventually_lt_const (hlo e)
+  -- The finitely many slope directions are now fixed. Choose the cutoff
+  -- small enough for their weighted margins simultaneously.
+  have hrates : ∀ᶠ h : ℝ in 𝓝[>] 0, ∀ j,
+      ProjectedGap lo hi (projectedEdge source target (r j)) (h^H) :=
+    Filter.eventually_all.mpr fun _ => eventually_projectedGap lo hi _ hlo hH
   have hall : ∀ᶠ h : ℝ in 𝓝[>] 0,
       h < a ∧ h < 1 ∧ (∀ i, |Real.log (c i)/Real.log h| < H) ∧
-      (∀ e, h^H*(∑ f, hi f) < lo e) := by
+      (∀ j, ProjectedGap lo hi (projectedEdge source target (r j)) (h^H)) := by
     have hlt : ∀ᶠ h : ℝ in 𝓝[>] 0, h < a := nhdsWithin_le_nhds (Iio_mem_nhds ha)
     have hone : ∀ᶠ h : ℝ in 𝓝[>] 0, h < 1 :=
       nhdsWithin_le_nhds (Iio_mem_nhds zero_lt_one)
@@ -90,7 +90,7 @@ theorem exists_networkAffineData {d m : ℕ}
     h₀_lt_one := (hdata h₀ hh₀ le_rfl).2.1
     reference_pos := hc
     reference_small := fun h hh hle => (hdata h hh hle).2.2.1
-    rate_gap := fun h hh hle => (hdata h hh hle).2.2.2
+    projected_gap := fun h hh hle => (hdata h hh hle).2.2.2
     activity := ?_ }⟩
   intro h hh hle p hp j hj
   have hap := happ h hh (hdata h hh hle).1 p hp j hj

@@ -119,7 +119,7 @@ theorem active_changes_reaction {h : ℝ} {x : Fin d → ℝ}
 box, uniformly over the rate box, and is strict for every slope that
 does not annihilate the reaction space. -/
 theorem active_drift {h : ℝ} (hh : 0 < h) (hle : h ≤ A.h₀)
-    (hweak : WeaklyReversible source target) (hlo : ∀ e, 0 < lo e)
+    (hendo : Endotactic source target) (hlo : ∀ e, 0 < lo e)
     (x : Fin d → ℝ) (hx : x ∈ A.box h) (k : Fin m → ℝ)
     (hk : InRateBox lo hi k) (j : Fin A.n)
     (hj : dotLinear (A.slope j) x+A.offset j h = A.value h x) :
@@ -132,15 +132,14 @@ theorem active_drift {h : ℝ} (hh : 0 < h) (hle : h ≤ A.h₀)
   have ha := (A.active_iff h x j).mp hj
   rw [← hpow] at ha
   have horder := (A.activity h hh hle _ hp j ha).2.2
-  apply massAction_drift_of_source_order source target hweak (A.slope j) x k (h^A.H)
-    hpos (fun e => (hlo e).trans_le (hk e).1) (Real.rpow_nonneg hh.le _) ?_
-    (uniform_rate_gap lo hi k (Real.rpow_nonneg hh.le _) hk (A.rate_gap h hh hle))
-  simpa only [hrec] using horder
+  apply hendo.drift (A.slope j) x lo hi k (h^A.H) hpos hlo hk
+    (Real.rpow_nonneg hh.le _) _ (A.projected_gap h hh hle j)
+  simpa only [hrec, complexLevel] using horder
 
 /-- Compact active sets are taken before excluding annihilating slopes.
 This gives a uniform gap even arbitrarily close to the plateau. -/
 theorem exists_uniform_active_gap {h : ℝ} (hh : 0 < h) (hle : h ≤ A.h₀)
-    (hweak : WeaklyReversible source target) (hlo : ∀ e, 0 < lo e)
+    (hendo : Endotactic source target) (hlo : ∀ e, 0 < lo e)
     (hbox : ∀ e, lo e ≤ hi e) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ A.box h, ∀ k, InRateBox lo hi k → ∀ j,
       dotLinear (A.slope j) x+A.offset j h=A.value h x →
@@ -162,7 +161,7 @@ theorem exists_uniform_active_gap {h : ℝ} (hh : 0 < h) (hle : h ≤ A.h₀)
       intro j x hx s
       by_cases hj : ∃ e, dotLinear (A.slope j) (reactionVector source target e) ≠ 0
       · simp only [K, if_pos hj, mem_inter_iff, mem_setOf_eq] at hx
-        exact (A.active_drift hh hle hweak hlo x hx.1 (rateVertex lo hi s)
+        exact (A.active_drift hh hle hendo hlo x hx.1 (rateVertex lo hi s)
           (rateVertex_mem lo hi hbox s) j hx.2).2 hj
       · rw [show K j = ∅ from if_neg hj] at hx
         exact (Set.notMem_empty x hx).elim)

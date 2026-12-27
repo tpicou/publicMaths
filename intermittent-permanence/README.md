@@ -2,7 +2,7 @@
 
 **Theodore J Picou** · December 26, 2026
 
-[Read the paper](proof.pdf) · [Typst source](proof.typ) · [Theorem 1 in Lean](ReadIntermittent.lean) · [Four-species example](replay.lean)
+[Read the paper](proof.pdf) · [Typst source](proof.typ) · [Theorem 1 in Lean](ReadIntermittent.lean) · [Examples in Lean](replay.lean)
 
 Suppose $A$ converts to $B$ in the morning and $B$ converts back in the afternoon. At every instant one reaction is missing. What keeps either species from disappearing in the long run?
 
@@ -31,13 +31,19 @@ lake exe cache get
 lake build
 ```
 
-The [toolchain](lean-toolchain) pins Lean 4.34.1 and the [manifest](lake-manifest.json) pins mathlib and its dependencies. The default build imports the 66 modules behind Theorem 1 and checks both manuscript companions. [Maths.lean](Maths.lean) audits every declaration in those imports and fails on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+The [toolchain](lean-toolchain) pins Lean 4.34.1 and the [manifest](lake-manifest.json) pins mathlib and its dependencies. The default build checks 45 project modules, 35 vendored modules and both manuscript companions, then runs the audit in the root module. [Maths.lean](Maths.lean) audits every declaration in those imports and fails on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 
 To replay the declarations through Lean's kernel after building, run this in the same directory. The four module prefixes cover the project, the vendored proofs and both companions. The pinned external dependencies are trusted imports.
 
 ```sh
 lake env leanchecker -v Maths OAI ReadIntermittent replay
 ```
+
+For a second check that starts with an empty kernel environment and replays the imported declarations too, run
+
+~~~sh
+lake env leanchecker --fresh -v Maths
+~~~
 
 On machines with limited memory, set the environment variable `LEAN_NUM_THREADS` to `2` before running the build and replay commands.
 
@@ -51,12 +57,24 @@ To rebuild the manuscript with Typst 0.15 and Libertinus Serif, run `typst compi
 | §§3–4, Proposition 2 | [WeaklyReversiblePermanence](Maths/Reaction/WeaklyReversiblePermanence.lean) constructs the common positive-box absorber. [IntermittentAbsorption](Maths/Reaction/IntermittentAbsorption.lean) applies the certificate to an existing trajectory. [Source provenance](NOTICE.md) identifies the upstream affine construction. |
 | §5 | [Global existence](Maths/Reaction/IntermittentGlobal.lean), [integrating factor](Maths/Reaction/IntermittentFactor.lean), [loss and production](Maths/Reaction/IntermittentProduction.lean) and [group growth](Maths/Reaction/IntermittentTail.lean) give the estimates. |
 | §6, Lemma 3 | [IntermittentComparison](Maths/Reaction/IntermittentComparison.lean) proves the finite induction. [IntermittentPermanence](Maths/Reaction/IntermittentPermanence.lean) assembles `window_comparison` with the sufficient delay $d\tau$. |
-| §7, Lemma 4 | [IntermittentAverage](Maths/Reaction/IntermittentAverage.lean) constructs the moving average and effective rates. [IntermittentPermanence](Maths/Reaction/IntermittentPermanence.lean) proves `weaklyReversible_intermittent_permanence` with instantaneous caps. |
+| §7, Lemma 4 | [IntermittentAverage](Maths/Reaction/IntermittentAverage.lean) proves `window_average_exact` with the exact flux formula, continuous effective rates, pointwise box bounds and the differential equation at every forward time. [IntermittentPermanence](Maths/Reaction/IntermittentPermanence.lean) proves `weaklyReversible_intermittent_permanence` with instantaneous caps. |
 | §8 | [Activity primitives](Maths/Reaction/IntermittentPrimitives.lean), [the new clock](Maths/Reaction/IntermittentClock.lean), [transport](Maths/Reaction/IntermittentTransport.lean) and [uniqueness](Maths/Reaction/IntermittentUniqueness.lean) recover the integrated theorem. |
-| §9, four-complex cycle | [replay.lean](replay.lean) verifies the return paths, the conservation law, the span of the reaction vectors and the permanence statement on each open simplex. |
+| §9, four-complex cycle | [replay.lean](replay.lean) proves that the positive class is the entire open simplex at fixed mass and applies Theorem 1. With the [reverse pulses](Maths/Reaction/IntermittentPulses.lean), `IntermittentCycle.one_window_fails` gives a positive unit-mass trajectory with $D(2)>R D(1)$ for every proposed $R>0$. |
+| §9, Corollary 5 | [IntermittentPeriodic](Maths/Reaction/IntermittentPeriodic.lean) proves `weaklyReversible_periodic_solution` and `endotactic_periodic_solution`. |
+| §10, ordinary endotactic networks | [Endotactic](Maths/Reaction/Endotactic.lean) proves the direction criterion from weak reversibility and establishes strict drift. [IntermittentIntegrated](Maths/Reaction/IntermittentIntegrated.lean) proves `endotactic_integrated_permanence`. The [two-arrow example](replay.lean) has no return path and satisfies the broader criterion. |
 
-The four-species check proves the class is the full open simplex at fixed mass and applies Theorem 1 there. The reverse-order pulse calculation in §9 is a written example. Lean proves the almost-everywhere bounds and equation needed from Lemma 4. Continuity of the effective rates, the counterexamples, the periodic-orbit corollary and the extension to conservative ordinary endotactic networks are written arguments.
+## Additional verification since the PDF
+
+The coverage note in §10 describes the original release. Lean now checks the continuity claim in Lemma 4, Corollary 5 and the ordinary endotactic extension. For the latter, the proof bounds the combined downward flux by a single upward reaction from a lower source. It constructs the positive-box absorber directly.
+
+For periodic forcing, the coefficients may be periodic almost everywhere. Each reaction must have a positive finite integral over a period $T>0$. The conclusion gives a positive solution with $x(t+T)=x(t)$ at **every** forward time. Uniqueness of the periodic orbit, a least period of $T$ and attraction are outside this conclusion.
+
+The formal proof uses one activity clock for every approximation. In that clock it adds a small positive constant to each rate. [Brouwer's theorem](Maths/Reaction/IntermittentBrouwer.lean) supplies a fixed point for the perturbed return map. Periodicity and the uniform permanence bound keep those fixed points in a common compact subset of the positive class. [Continuous dependence](Maths/Reaction/IntermittentDependence.lean) and [compactness](Maths/Reaction/IntermittentFixedLimit.lean) give a fixed point at zero perturbation. [Uniqueness after a time shift](Maths/Reaction/IntermittentPeriod.lean) gives the full periodic trajectory.
+
+The [switching pair](Maths/Reaction/IntermittentSwitch.lean) in §1 shows how freezing the state misses flux and why a compact positive set can lose forward invariance. The [entry-time example](Maths/Reaction/IntermittentEntry.lean) in §2 rules out a single deadline for the entire open class, even at constant unit rates.
+
+The [short pulses](Maths/Reaction/IntermittentShortPulses.lean) and [square-time pulses](Maths/Reaction/IntermittentSparse.lean) in §9 distinguish sliding activity bounds from infinite active time. The comparison to the cited definition of fairness is a reading of that reference.
 
 ## Attribution
 
-The paper describes the use of OpenAI Codex and makes no priority claim. See the [source notice](NOTICE.md) for the OpenAI affine construction, the mathlib contribution and the [vendor manifest](vendor/provenance.json). The vendored OpenAI code retains its [Apache 2.0 license](vendor/LICENSE-OpenAI).
+The paper describes the use of OpenAI Codex and makes no priority claim. See the [source notice](NOTICE.md) for the OpenAI affine construction, the mathlib contribution, harfe’s MIT-licensed cubical fixed point proof and the [vendor manifest](vendor/provenance.json). The vendored OpenAI code retains its [Apache 2.0 license](vendor/LICENSE-OpenAI).

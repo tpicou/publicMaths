@@ -52,8 +52,8 @@ activity of each edge on each sliding window. A single positive floor
 works for every compact set of initial conditions. Entry time can depend
 on that set and is uniform over schedules and points of the set.
 Existence, class preservation and forward uniqueness are conclusions. -/
-theorem weaklyReversible_intermittent_permanence
-    (source target : Fin m → Fin d → ℕ) (hweak : WeaklyReversible source target)
+theorem endotactic_intermittent_permanence
+    (source target : Fin m → Fin d → ℕ) (hendo : Endotactic source target)
     (c w : Fin d → ℝ) (hc : ∀ i, 0 < c i) (hw : ∀ i, 0 < w i)
     (hcons : ∀ e, (∑ i, w i * reactionVector source target e i) = 0)
     (M η : Fin m → ℝ) (τ : ℝ) (hM : ∀ e, 0 < M e) (hη : ∀ e, 0 < η e)
@@ -75,7 +75,7 @@ theorem weaklyReversible_intermittent_permanence
   obtain ⟨G, R, hG, hR, hcmp⟩ := window_comparison source target M η τ B hM hη hτ hB
   obtain ⟨lo, hi, hlo, hbox, havg⟩ :=
     window_average source target M η τ B R hM hη hηM hτ hB hR
-  obtain ⟨ε, he, habs⟩ := window_absorption source target hweak lo hi hlo hbox c hc
+  obtain ⟨ε, he, habs⟩ := endotactic_window_absorption source target hendo lo hi hlo hbox c hc
   have hG0 := zero_lt_one.trans_le hG
   have hR0 := zero_lt_one.trans_le hR
   refine ⟨ε / R, div_pos he hR0, ?_⟩
@@ -117,5 +117,28 @@ theorem weaklyReversible_intermittent_permanence
   have hcomp := (hzx (t-D) (hT.trans htD) i).1
   rw [show (d : ℝ)*τ + (t-D) = t from add_sub_cancel _ _] at hcomp
   exact hlow.trans hcomp
+
+/-- The weakly reversible specialization follows by taking a return path. -/
+theorem weaklyReversible_intermittent_permanence
+    (source target : Fin m → Fin d → ℕ) (hweak : WeaklyReversible source target)
+    (c w : Fin d → ℝ) (hc : ∀ i, 0 < c i) (hw : ∀ i, 0 < w i)
+    (hcons : ∀ e, (∑ i, w i * reactionVector source target e i) = 0)
+    (M η : Fin m → ℝ) (τ : ℝ) (hM : ∀ e, 0 < M e) (hη : ∀ e, 0 < η e)
+    (hηM : ∀ e, η e ≤ M e * τ) (hτ : 0 < τ) :
+    ∃ ε : ℝ, 0 < ε ∧
+      ∀ Q : Set (Fin d → ℝ), IsCompact Q → Q ⊆ positiveStoichiometricClass source target c →
+        ∃ T : ℝ, 0 ≤ T ∧
+          ∀ k : ℝ → Fin m → ℝ, WindowRates M η τ k →
+          ∀ x₀ ∈ Q, ∃ x : ℝ → Fin d → ℝ, x 0 = x₀ ∧
+            (∀ a b, 0 ≤ a → a ≤ b → AbsolutelyContinuousOnInterval x a b) ∧
+            (∀ᵐ t, 0 ≤ t → HasDerivAt x (massAction source target (k t) (x t)) t) ∧
+            (∀ t, 0 ≤ t → x t ∈ positiveStoichiometricClass source target c) ∧
+            (∀ t, T ≤ t → ∀ i, ε ≤ x t i) ∧
+            (∀ y : ℝ → Fin d → ℝ, y 0 = x₀ →
+              (∀ a b, 0 ≤ a → a ≤ b → AbsolutelyContinuousOnInterval y a b) →
+              (∀ᵐ t, 0 ≤ t → HasDerivAt y (massAction source target (k t) (y t)) t) →
+              ∀ t, 0 ≤ t → y t = x t) :=
+  endotactic_intermittent_permanence source target hweak.endotactic
+    c w hc hw hcons M η τ hM hη hηM hτ
 
 end Maths.Reaction

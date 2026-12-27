@@ -20,8 +20,8 @@ open scoped BigOperators
 
 /-- A positive lower and a finite upper bound on each edge's activity over
 every sliding window suffice, even for unbounded instantaneous rates. -/
-theorem weaklyReversible_integrated_permanence {d m : ℕ}
-    (source target : Fin m → Fin d → ℕ) (hweak : WeaklyReversible source target)
+theorem endotactic_integrated_permanence {d m : ℕ}
+    (source target : Fin m → Fin d → ℕ) (hendo : Endotactic source target)
     (c w : Fin d → ℝ) (hc : ∀ i, 0 < c i) (hw : ∀ i, 0 < w i)
     (hcons : ∀ e, (∑ i, w i * reactionVector source target e i) = 0)
     (U η : Fin m → ℝ) (τ : ℝ) (hη : ∀ e, 0 < η e)
@@ -46,8 +46,8 @@ theorem weaklyReversible_integrated_permanence {d m : ℕ}
     rw [Pi.one_apply, one_mul]
     exact (hηU e).trans ((Finset.single_le_sum (fun j _ => (hU j).le)
       (Finset.mem_univ e)).trans (le_add_of_nonneg_left hτ.le))
-  obtain ⟨ε, he, hentry⟩ := weaklyReversible_intermittent_permanence
-    source target hweak c w hc hw hcons 1 η W (fun _ => zero_lt_one) hη hηW hW
+  obtain ⟨ε, he, hentry⟩ := endotactic_intermittent_permanence
+    source target hendo c w hc hw hcons 1 η W (fun _ => zero_lt_one) hη hηW hW
   refine ⟨ε, he, ?_⟩
   intro Q hQ hQP
   obtain ⟨T, hT, hsolve⟩ := hentry Q hQ hQP
@@ -64,5 +64,28 @@ theorem weaklyReversible_integrated_permanence {d m : ℕ}
   · intro z hz₀ hz hdz t ht
     exact activity_unique source target hu hk'.box ht (hz _ _ le_rfl ht) (hx _ _ le_rfl ht)
       hdz hdx (hz₀.trans hinit.symm)
+
+/-- The weakly reversible specialization follows by taking a return path. -/
+theorem weaklyReversible_integrated_permanence {d m : ℕ}
+    (source target : Fin m → Fin d → ℕ) (hweak : WeaklyReversible source target)
+    (c w : Fin d → ℝ) (hc : ∀ i, 0 < c i) (hw : ∀ i, 0 < w i)
+    (hcons : ∀ e, (∑ i, w i * reactionVector source target e i) = 0)
+    (U η : Fin m → ℝ) (τ : ℝ) (hη : ∀ e, 0 < η e)
+    (hηU : ∀ e, η e ≤ U e) (hτ : 0 < τ) :
+    ∃ ε : ℝ, 0 < ε ∧
+      ∀ Q : Set (Fin d → ℝ), IsCompact Q → Q ⊆ positiveStoichiometricClass source target c →
+        ∃ T : ℝ, 0 ≤ T ∧
+          ∀ k : ℝ → Fin m → ℝ, ActivityRates U η τ k →
+          ∀ x₀ ∈ Q, ∃ x : ℝ → Fin d → ℝ, x 0 = x₀ ∧
+            (∀ a b, 0 ≤ a → a ≤ b → AbsolutelyContinuousOnInterval x a b) ∧
+            (∀ᵐ t, 0 ≤ t → HasDerivAt x (massAction source target (k t) (x t)) t) ∧
+            (∀ t, 0 ≤ t → x t ∈ positiveStoichiometricClass source target c) ∧
+            (∀ t, T ≤ t → ∀ i, ε ≤ x t i) ∧
+            (∀ y : ℝ → Fin d → ℝ, y 0 = x₀ →
+              (∀ a b, 0 ≤ a → a ≤ b → AbsolutelyContinuousOnInterval y a b) →
+              (∀ᵐ t, 0 ≤ t → HasDerivAt y (massAction source target (k t) (y t)) t) →
+              ∀ t, 0 ≤ t → y t = x t) :=
+  endotactic_integrated_permanence source target hweak.endotactic
+    c w hc hw hcons U η τ hη hηU hτ
 
 end Maths.Reaction
